@@ -1,0 +1,502 @@
+/* Prana Saarthi - Flush Grounded Surface Dashboard with High-Visibility Warning Signals */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap');
+
+:root {
+  --font-primary: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+
+  /* Crisp Light Palette */
+  --bg-main: #f8fafc;
+  --bg-subtle: #f1f5f9;
+  --bg-card: #ffffff;
+  --bg-card-elevated: #ffffff;
+
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --text-light: #94a3b8;
+
+  --border-card: #e2e8f0;
+  --border-focus: #0284c7;
+
+  /* Anchored Flush Shadows */
+  --shadow-flush: 0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 1px 2px -1px rgba(15, 23, 42, 0.05);
+  --shadow-flush-hover: 0 4px 12px -2px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  line-height: 1.5;
+}
+
+/* 3D Atmospheric Wind Canvas */
+.bg-atmosphere-3d {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+#wind-3d-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Ambient Radial Tints */
+.ambient-glow-1 {
+  position: absolute;
+  top: -15%;
+  left: 20%;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.08) 0%, rgba(14, 165, 233, 0) 70%);
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+}
+
+.ambient-glow-2 {
+  position: absolute;
+  bottom: 5%;
+  right: 10%;
+  width: 750px;
+  height: 750px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.06) 0%, rgba(16, 185, 129, 0) 70%);
+  border-radius: 50%;
+  filter: blur(110px);
+  pointer-events: none;
+}
+
+/* ======================================================= */
+/* FLUSH GROUNDED SURFACE DASHBOARD PANELS                 */
+/* ======================================================= */
+.card-3d-surface {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid #cbd5e1;
+  border-radius: 1rem;
+  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  transform: none !important; /* Firmly anchored to surface - no floating */
+}
+
+.card-3d-surface:hover {
+  border-color: #94a3b8;
+  box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+}
+
+.card-3d-interactive {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.85rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  transform: none !important; /* Firmly anchored to surface */
+}
+
+.card-3d-interactive:hover {
+  border-color: #38bdf8;
+  box-shadow: 0 4px 14px -2px rgba(14, 165, 233, 0.12);
+}
+
+/* Surface Grounding Rivets (Corner Anchors) */
+.surface-rivet {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  box-shadow: inset 0 1px 1px rgba(15, 23, 42, 0.3), 0 1px 0 rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+  z-index: 10;
+}
+.surface-rivet-tl { top: 7px; left: 7px; }
+.surface-rivet-tr { top: 7px; right: 7px; }
+.surface-rivet-bl { bottom: 7px; left: 7px; }
+.surface-rivet-br { bottom: 7px; right: 7px; }
+
+/* Surface Inset Status Tag */
+.surface-mount-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.45rem;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #475569;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* Grounded Tactile Buttons */
+.btn-3d {
+  position: relative;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.btn-3d:hover {
+  box-shadow: 0 3px 10px rgba(14, 165, 233, 0.16);
+  filter: brightness(1.02);
+}
+
+.btn-3d:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
+}
+
+/* ======================================================= */
+/* EMERGENCY WARNING SIGNALS & RADAR BEACONS               */
+/* ======================================================= */
+.emergency-ticker-strip {
+  background: linear-gradient(90deg, #fef2f2 0%, #fff1f2 50%, #fef2f2 100%);
+  border-bottom: 1.5px solid #fca5a5;
+  color: #991b1b;
+  font-size: 0.78rem;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 1px 4px rgba(239, 68, 68, 0.08);
+}
+
+.warning-beacon {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  display: inline-block;
+}
+
+.warning-beacon-dot {
+  width: 10px;
+  height: 10px;
+  background-color: #ef4444;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.7);
+}
+
+.warning-beacon-ring {
+  border: 2px solid #ef4444;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  animation: beaconPulse 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+/* Amber Beacon */
+.warning-beacon-amber .warning-beacon-dot {
+  background-color: #f59e0b;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.7);
+}
+.warning-beacon-amber .warning-beacon-ring {
+  border-color: #f59e0b;
+}
+
+/* Green Beacon */
+.warning-beacon-green .warning-beacon-dot {
+  background-color: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+}
+.warning-beacon-green .warning-beacon-ring {
+  border-color: #10b981;
+}
+
+/* Pulsing Red Hazard Border */
+.hazard-pulse-border {
+  border-color: #ef4444 !important;
+  animation: hazardBorderAnim 2s ease-in-out infinite;
+}
+
+@keyframes hazardBorderAnim {
+  0%, 100% { border-color: #ef4444; box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.2); }
+  50% { border-color: #fca5a5; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.08); }
+}
+
+@keyframes beaconPulse {
+  0% { transform: scale(0.6); opacity: 1; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+/* Caution Chevron Hazard Banner */
+.hazard-chevron-strip {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(239, 68, 68, 0.12),
+    rgba(239, 68, 68, 0.12) 10px,
+    rgba(239, 68, 68, 0.22) 10px,
+    rgba(239, 68, 68, 0.22) 20px
+  );
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #991b1b;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Amber Hazard Strip */
+.hazard-chevron-amber {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(245, 158, 11, 0.12),
+    rgba(245, 158, 11, 0.12) 10px,
+    rgba(245, 158, 11, 0.22) 10px,
+    rgba(245, 158, 11, 0.22) 20px
+  );
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: #b45309;
+}
+
+/* Visual Photo Card Containers */
+.dashboard-photo-box {
+  position: relative;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background-color: #e2e8f0;
+}
+
+.dashboard-photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.dashboard-photo-box:hover img {
+  transform: scale(1.04);
+}
+
+.photo-overlay-tag {
+  position: absolute;
+  bottom: 0.6rem;
+  left: 0.6rem;
+  padding: 0.25rem 0.55rem;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  border-radius: 0.4rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Navigation Segmented Control */
+.nav-tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 1rem;
+  font-size: 0.86rem;
+  font-weight: 500;
+  border-radius: 0.65rem;
+  color: #64748b;
+  background: transparent;
+  border: 1px solid transparent;
+  transition: all 0.18s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nav-tab-btn:hover {
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.nav-tab-btn.active {
+  color: #0369a1;
+  background: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  font-weight: 600;
+}
+
+/* Location Dual-Tier Switcher */
+.location-toggle-pill {
+  padding: 0.38rem 0.8rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  color: #64748b;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.location-toggle-pill.active {
+  color: #0284c7;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+/* Radial Gauge Dial */
+.aqi-radial-container {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  margin: 0 auto;
+}
+
+.aqi-svg-circle {
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+.aqi-circle-bg {
+  stroke: rgba(15, 23, 42, 0.06);
+  stroke-dasharray: 565;
+  stroke-dashoffset: 0;
+}
+
+.aqi-circle-progress {
+  stroke-dasharray: 565;
+  stroke-dashoffset: 565;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.5s ease;
+}
+
+/* Chat Messages */
+.chat-messages-container {
+  height: 480px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  padding: 1.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(15, 23, 42, 0.15) transparent;
+}
+
+.chat-bubble-vaayu {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem 1rem 1rem 0.2rem;
+  color: #1e293b;
+  box-shadow: var(--shadow-flush);
+}
+
+.chat-bubble-user {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  border-radius: 1rem 1rem 0.2rem 1rem;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(2, 132, 199, 0.2);
+}
+
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  background-color: #0284c7;
+  border-radius: 50%;
+  animation: typingBounce 1.4s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingBounce {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* Timeline Cards */
+.timeline-item {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 0.45rem;
+  top: 1.75rem;
+  bottom: -0.5rem;
+  width: 2px;
+  background: #e2e8f0;
+}
+
+.timeline-item:last-child::before {
+  display: none;
+}
+
+.timeline-badge {
+  position: absolute;
+  left: 0;
+  top: 0.35rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+}
+
+.badge-severe { background-color: #ef4444; box-shadow: 0 0 8px rgba(239, 68, 68, 0.4); }
+.badge-safe { background-color: #10b981; box-shadow: 0 0 8px rgba(16, 185, 129, 0.4); }
+.badge-caution { background-color: #f97316; box-shadow: 0 0 8px rgba(249, 115, 22, 0.4); }
+
+/* Quick Action Chips */
+.quick-chip {
+  padding: 0.4rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+  transition: all 0.15s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.quick-chip:hover {
+  background: #f0f9ff;
+  border-color: #38bdf8;
+  color: #0284c7;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
