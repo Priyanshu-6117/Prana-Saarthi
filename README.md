@@ -1,10 +1,13 @@
 # Prana Saarthi (प्राण सारथी) - 3D Clean Air & Smog Defense Engine
 ### GenAI-Powered Winter Smog Navigation, Routine Optimization & Community Shield for India
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-prana--saarthi.vercel.app-0284c7.svg)](https://prana-saarthi.vercel.app)
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
 [![CPCB Calibrated](https://img.shields.io/badge/Data-CPCB%20India%20Calibrated-cyan.svg)](#)
 [![Zero Dependency](https://img.shields.io/badge/Dependencies-Zero%20External%20Install-sky.svg)](#)
 [![GenAI Companion](https://img.shields.io/badge/GenAI-Vaayu%20%28%E0%A4%B5%E0%A4%BE%E0%A4%AF%E0%A5%81%29-indigo.svg)](#)
+
+> **Live App:** **[https://prana-saarthi.vercel.app](https://prana-saarthi.vercel.app)**
 
 > **Prana (प्राण)** = Life force / Breath  
 > **Saarthi (सारथी)** = Guide / Charioteer  
@@ -96,8 +99,11 @@
 
 ## 🚀 Getting Started
 
-### Method 1: Instant Browser Launch (Zero Install)
-Double-click or open [index.html](index.html) directly in any modern web browser (Google Chrome, Brave, Edge, Firefox).
+### Live Deployment
+Open the deployed web app directly in your browser: **[https://prana-saarthi.vercel.app](https://prana-saarthi.vercel.app)**
+
+### Method 1: Local Instant Browser Launch (Zero Install)
+Clone or download this repository, then double-click or open `index.html` directly in any modern web browser (Google Chrome, Brave, Edge, Firefox).
 
 ```powershell
 Start-Process "index.html"
